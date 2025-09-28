@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Responsive Image Gallery with Lightbox & Filters</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Responsive Image Gallery</h1>
+        <p class="lead">Hover effects, lightbox navigation, responsive grid and category filters</p>
+      </div>
+
+      <div class="controls">
+        <div class="categories" aria-label="Filter images by category">
+          <button class="btn active" data-filter="all">All</button>
+          <button class="btn" data-filter="nature">Nature</button>
+          <button class="btn" data-filter="architecture">Architecture</button>
+          <button class="btn" data-filter="people">People</button>
+        </div>
+
+        <div style="width:8px"></div>
+
+        <div class="filters" aria-label="Image effects">
+          <button class="btn" data-effect="none">Normal</button>
+          <button class="btn" data-effect="grayscale(100%)">B&amp;W</button>
+          <button class="btn" data-effect="contrast(120%) saturate(120%)">Vibrant</button>
+          <button class="btn" data-effect="sepia(30%) contrast(110%)">Warm</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="gallery" id="gallery">
+        <!-- Each figure has data-category and data-title for the lightbox -->
+
+        <figure class="card" data-category="nature" data-title="Mist over the lake" tabindex="0">
+          <img
+            src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=1"
+            alt="Mist over the lake">
+          <div class="meta">
+            <span class="tag">Nature</span>
+            <small>Lake • 4MB</small>
+          </div>
+        </figure>
+
+        <figure class="card" data-category="architecture" data-title="Minimal architecture" tabindex="0">
+          <img
+            src="https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=2"
+            alt="Minimal architecture">
+          <div class="meta"><span class="tag">Architecture</span><small>Building • 2.1MB</small></div>
+        </figure>
+
+        <figure class="card" data-category="people" data-title="Portrait of a woman" tabindex="0">
+          <img
+            src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=3"
+            alt="Portrait of a woman">
+          <div class="meta"><span class="tag">People</span><small>Portrait • 3.7MB</small></div>
+        </figure>
+
+        <figure class="card" data-category="nature" data-title="Forest path" tabindex="0">
+          <img
+            src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=4"
+            alt="Forest path">
+          <div class="meta"><span class="tag">Nature</span><small>Trail • 1.8MB</small></div>
+        </figure>
+
+        <figure class="card" data-category="architecture" data-title="Cityscape at dusk" tabindex="0">
+          <img
+            src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=5"
+            alt="Cityscape at dusk">
+          <div class="meta"><span class="tag">Architecture</span><small>City • 2.9MB</small></div>
+        </figure>
+
+        <figure class="card" data-category="people" data-title="Smiling child" tabindex="0">
+          <img
+            src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=6"
+            alt="Smiling child">
+          <div class="meta"><span class="tag">People</span><small>Child • 1.9MB</small></div>
+        </figure>
+
+        <!-- duplicate set with different images to show responsiveness -->
+        <figure class="card" data-category="nature" data-title="Sun on the rocks" tabindex="0">
+          <img
+            src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=7"
+            alt="Sun on the rocks">
+          <div class="meta"><span class="tag">Nature</span><small>Rocks • 2.2MB</small></div>
+        </figure>
+
+        <figure class="card" data-category="architecture" data-title="Modern bridge" tabindex="0">
+          <img
+            src="https://images.unsplash.com/photo-1482192596544-9eb780fc7f66?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=8"
+            alt="Modern bridge">
+          <div class="meta"><span class="tag">Architecture</span><small>Bridge • 3.5MB</small></div>
+        </figure>
+
+        <figure class="card" data-category="people" data-title="Person walking" tabindex="0">
+          <img
+            src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=9"
+            alt="Person walking">
+          <div class="meta"><span class="tag">People</span><small>Street • 2.0MB</small></div>
+        </figure>
+
+      </section>
+    </main>
+
+    <!-- Lightbox modal -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="lb-inner" role="document">
+        <div class="lb-media">
+          <button class="icon-btn" id="prevBtn" aria-label="Previous image">◀</button>
+          <img id="lbImage" src="" alt="">
+          <button class="icon-btn" id="nextBtn" aria-label="Next image">▶</button>
+        </div>
+
+        <aside class="lb-side">
+          <div class="lb-caption" id="lbCaption">Caption</div>
+
+          <div class="controls-row">
+            <button class="btn" id="closeBtn">Close</button>
+            <button class="btn" id="downloadBtn">Download</button>
+          </div>
+
+          <div style="flex:1"></div>
+
+          <div style="font-size:12px;color:var(--muted)">Tip: use arrow keys to navigate, Esc to close</div>
+        </aside>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="index.js"></script>
+</body>
+
+</html>
